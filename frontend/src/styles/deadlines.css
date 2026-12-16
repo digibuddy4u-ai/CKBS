@@ -1,0 +1,657 @@
+/* UAE Tax & Compliance Deadline Clock Section — Inspired by ebs.ae in CKBS Blue Theme */
+
+.ckbs-deadline-section {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(56px, 8vh, 96px);
+  color: var(--ckbs-white);
+  background:
+    radial-gradient(
+      55% 75% at 76% 46%,
+      rgba(16, 89, 145, 0.44) 0%,
+      rgba(24, 189, 235, 0.12) 45%,
+      transparent 72%
+    ),
+    linear-gradient(180deg, var(--ckbs-navy) 0%, var(--ckbs-navy-deep) 100%);
+}
+
+.ckbs-deadline-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+  gap: clamp(32px, 5vw, 88px);
+  align-items: center;
+}
+
+@media (max-width: 960px) {
+  .ckbs-deadline-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+}
+
+.ckbs-deadline-title {
+  font-size: clamp(30px, 3.35vw, 50px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--ckbs-white);
+}
+
+/* Left Column Entrance Choreography (triggered by [data-run="true"]) */
+.ckbs-deadline-words[data-run='false'] .ckbs-deadline-count,
+.ckbs-deadline-words[data-run='false'] .ckbs-deadline-count-title,
+.ckbs-deadline-words[data-run='false'] .ckbs-deadline-count-meta,
+.ckbs-deadline-words[data-run='false'] .ckbs-deadline-controls,
+.ckbs-deadline-words[data-run='false'] .ckbs-after-date-inner,
+.ckbs-deadline-words[data-run='false'] .ckbs-after-title,
+.ckbs-deadline-words[data-run='false'] .ckbs-after-in,
+.ckbs-deadline-words[data-run='false'] .ckbs-deadline-cta-wrap {
+  opacity: 0;
+}
+
+.ckbs-deadline-words[data-run='true'] .ckbs-deadline-count {
+  animation: ckbs-fade-slide-up 0.7s var(--ckbs-ease) 0.15s both;
+}
+
+.ckbs-deadline-words[data-run='true'] .ckbs-deadline-count-title {
+  animation: ckbs-fade-slide-up 0.55s var(--ckbs-ease) 0.75s both;
+}
+
+.ckbs-deadline-words[data-run='true'] .ckbs-deadline-count-meta {
+  animation: ckbs-fade-slide-up 0.55s var(--ckbs-ease) 0.9s both;
+}
+
+.ckbs-deadline-words[data-run='true'] .ckbs-deadline-controls {
+  animation: ckbs-fade-slide-up 0.6s var(--ckbs-ease) 0.4s both;
+}
+
+.ckbs-after-date {
+  overflow: hidden;
+  display: inline-block;
+}
+
+.ckbs-after-date-inner {
+  display: inline-block;
+}
+
+.ckbs-deadline-words[data-run='true'] .ckbs-after-date-inner {
+  animation: ckbs-mask-rise 0.65s var(--ckbs-ease) calc(0.85s + var(--i, 0) * 140ms) both;
+}
+
+.ckbs-deadline-words[data-run='true'] .ckbs-after-title {
+  animation: ckbs-fade-slide-up 0.55s var(--ckbs-ease) calc(0.95s + var(--i, 0) * 140ms) both;
+}
+
+.ckbs-deadline-words[data-run='true'] .ckbs-after-in {
+  animation: ckbs-fade-slide-up 0.55s var(--ckbs-ease) calc(1.02s + var(--i, 0) * 140ms) both;
+}
+
+.ckbs-deadline-words[data-run='true'] .ckbs-deadline-cta-wrap {
+  animation: ckbs-fade-slide-up 0.6s var(--ckbs-ease) 1.15s both;
+}
+
+@keyframes ckbs-fade-slide-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ckbs-mask-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 108%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Big Countdown Card */
+.ckbs-deadline-count {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(16px, 2vw, 28px);
+  margin-top: clamp(22px, 3vh, 34px);
+  padding: clamp(16px, 1.8vw, 22px) clamp(18px, 2vw, 26px);
+  border-radius: 18px;
+  border: 1px solid rgba(24, 189, 235, 0.24);
+  background: linear-gradient(
+    135deg,
+    rgba(24, 189, 235, 0.11) 0%,
+    rgba(16, 89, 145, 0.05) 60%
+  );
+  backdrop-filter: blur(8px);
+}
+
+.ckbs-deadline-count-num {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.ckbs-deadline-days {
+  font-size: clamp(54px, 5.8vw, 88px);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, var(--ckbs-cyan-soft) 0%, var(--ckbs-cyan) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ckbs-deadline-unit {
+  font-size: 17px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.ckbs-deadline-count-text {
+  min-width: 0;
+}
+
+.ckbs-deadline-count-title {
+  font-size: clamp(16px, 1.3vw, 19px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ckbs-white);
+}
+
+.ckbs-deadline-count-meta {
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+@media (max-width: 520px) {
+  .ckbs-deadline-count {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+}
+
+/* Dropdown Controls */
+.ckbs-deadline-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 14px;
+  margin-top: clamp(18px, 2.4vh, 26px);
+}
+
+.ckbs-deadline-control {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ckbs-deadline-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.ckbs-select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.ckbs-select {
+  appearance: none;
+  height: 46px;
+  min-width: 205px;
+  padding: 0 42px 0 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ckbs-white);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.25s var(--ckbs-ease), background-color 0.25s var(--ckbs-ease);
+}
+
+.ckbs-select option {
+  background: var(--ckbs-navy);
+  color: var(--ckbs-white);
+}
+
+.ckbs-select:hover,
+.ckbs-select:focus-visible {
+  outline: none;
+  border-color: var(--ckbs-cyan);
+  background: rgba(24, 189, 235, 0.09);
+}
+
+.ckbs-select-chev {
+  position: absolute;
+  right: 14px;
+  pointer-events: none;
+  color: var(--ckbs-cyan);
+}
+
+@media (max-width: 520px) {
+  .ckbs-deadline-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ckbs-select-wrap,
+  .ckbs-select {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* Upcoming Deadline Rows */
+.ckbs-after-list {
+  list-style: none;
+  margin: clamp(18px, 2.4vh, 26px) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--ckbs-line-dark);
+}
+
+.ckbs-after-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--ckbs-line-dark);
+  cursor: pointer;
+  transition: background 0.28s var(--ckbs-ease);
+}
+
+.ckbs-after-row[data-on='true'],
+.ckbs-after-row:hover {
+  background: linear-gradient(90deg, rgba(24, 189, 235, 0.12), transparent 76%);
+}
+
+.ckbs-after-date {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.88);
+  font-variant-numeric: tabular-nums;
+}
+
+.ckbs-after-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+  min-width: 0;
+}
+
+.ckbs-after-kind {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ckbs-cyan);
+}
+
+.ckbs-after-scope {
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.ckbs-after-in {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.68);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .ckbs-after-row {
+    grid-template-columns: 58px minmax(0, 1fr);
+  }
+
+  .ckbs-after-in {
+    display: none;
+  }
+}
+
+/* =========================================================
+   CHRONOGRAPH WATCH WIDGET
+   ========================================================= */
+.ckbs-watch-wrap {
+  position: relative;
+  width: 100%;
+  max-width: min(560px, 68vh);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  touch-action: pan-y;
+  user-select: none;
+  opacity: 0;
+  transform: scale(0.92);
+}
+
+.ckbs-watch-wrap[data-run='true'] {
+  animation: ckbs-watch-enter 0.85s var(--ckbs-ease) 0.1s forwards;
+}
+
+@keyframes ckbs-watch-enter {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 960px) {
+  .ckbs-watch-wrap {
+    max-width: min(440px, 88vw);
+  }
+}
+
+.ckbs-watch-shadow {
+  position: absolute;
+  left: 10%;
+  right: 6%;
+  bottom: -6%;
+  height: 15%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.65) 0%, transparent 72%);
+  filter: blur(14px);
+  pointer-events: none;
+}
+
+.ckbs-watch-case {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.48), transparent 44%),
+    conic-gradient(
+      from 215deg,
+      #eef4f7 0deg,
+      #b7c7d1 52deg,
+      #758996 115deg,
+      #dde7ed 178deg,
+      #6a7e8a 245deg,
+      #c6d5de 305deg,
+      #eef4f7 360deg
+    );
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.56),
+    inset 0 2px 4px rgba(255, 255, 255, 0.72),
+    inset 0 -3px 6px rgba(6, 21, 53, 0.48);
+  pointer-events: none;
+}
+
+.ckbs-watch-crown {
+  position: absolute;
+  top: 45%;
+  right: -2.4%;
+  width: 4.2%;
+  height: 10%;
+  border-radius: 3px 5px 5px 3px;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      rgba(6, 21, 53, 0.28) 0 1.5px,
+      transparent 1.5px 3.5px
+    ),
+    linear-gradient(180deg, #eef4f7 0%, #99adb8 50%, #607480 100%);
+  box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.45);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ckbs-watch-bezel {
+  position: absolute;
+  inset: 1.72%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 200deg,
+    #09214d 0deg,
+    #104178 95deg,
+    #061535 190deg,
+    #0f3b6e 280deg,
+    #09214d 360deg
+  );
+  box-shadow:
+    inset 0 2px 5px rgba(255, 255, 255, 0.18),
+    inset 0 -4px 10px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+
+.ckbs-watch-dial {
+  position: absolute;
+  inset: 9.69%;
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(
+      from 0deg,
+      rgba(255, 255, 255, 0.042) 0deg 0.55deg,
+      rgba(0, 0, 0, 0.05) 0.55deg 1.1deg
+    ),
+    radial-gradient(
+      circle at 50% 36%,
+      #1367a3 0%,
+      #0c4b82 38%,
+      #08305c 72%,
+      #041838 100%
+    );
+  box-shadow:
+    inset 0 6px 18px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 1px rgba(24, 189, 235, 0.2);
+  pointer-events: none;
+}
+
+.ckbs-watch-crystal {
+  position: absolute;
+  inset: 9.69%;
+  border-radius: 50%;
+  background: linear-gradient(
+    128deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.03) 34%,
+    transparent 52%,
+    rgba(107, 226, 255, 0.05) 100%
+  );
+  pointer-events: none;
+  z-index: 4;
+}
+
+.ckbs-watch-svg {
+  position: relative;
+  z-index: 3;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Month ring arrival spin + interactive rotation */
+.ckbs-watch-year-arrive {
+  transform-origin: 320px 320px;
+  transform: rotate(-28deg);
+}
+
+.ckbs-watch-wrap[data-run='true'] .ckbs-watch-year-arrive {
+  animation: ckbs-bezel-arrive 1.35s cubic-bezier(0.22, 1.14, 0.36, 1) 0.15s forwards;
+}
+
+@keyframes ckbs-bezel-arrive {
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.ckbs-watch-year {
+  transform-origin: 320px 320px;
+  transform: rotate(var(--rot, 0deg));
+  transition: transform 1.15s cubic-bezier(0.3, 1.32, 0.45, 1);
+}
+
+.ckbs-watch-wrap[data-dragging='true'] .ckbs-watch-year {
+  transition: none;
+}
+
+/* Date window roll */
+.ckbs-watch-date-text[data-roll='true'] {
+  animation: ckbs-date-roll 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
+@keyframes ckbs-date-roll {
+  from {
+    opacity: 0;
+    transform: translateY(-22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Continuous ticking hands */
+.ckbs-watch-seconds {
+  transform-origin: 0 0;
+  animation: ckbs-watch-turn 60s steps(480) infinite;
+}
+
+.ckbs-watch-hand-set {
+  transform-origin: 320px 320px;
+  transform: rotate(var(--from, 0deg));
+}
+
+.ckbs-watch-wrap[data-run='true'] .ckbs-watch-hand-set {
+  animation: ckbs-hand-entrance 1.9s cubic-bezier(0.2, 0.85, 0.25, 1) 0.2s forwards;
+}
+
+@keyframes ckbs-hand-entrance {
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.ckbs-watch-hand-hour {
+  transform-origin: 320px 320px;
+  animation: ckbs-watch-turn 43200s linear infinite;
+}
+
+.ckbs-watch-hand-minute {
+  transform-origin: 320px 320px;
+  animation: ckbs-watch-turn 3600s linear infinite;
+}
+
+@keyframes ckbs-watch-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Arcs, Today Pointer & Jewels entrance choreography */
+.ckbs-watch-live {
+  opacity: 0;
+}
+
+.ckbs-watch-wrap[data-run='true'] .ckbs-watch-live {
+  animation: ckbs-live-fade 0.45s var(--ckbs-ease) 0.45s forwards;
+}
+
+@keyframes ckbs-live-fade {
+  to {
+    opacity: 1;
+  }
+}
+
+.ckbs-watch-arc-gone {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.ckbs-watch-wrap[data-run='true'] .ckbs-watch-arc-gone {
+  animation: ckbs-arc-draw 1s var(--ckbs-ease) 0.65s forwards;
+}
+
+.ckbs-watch-arc-left {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.ckbs-watch-wrap[data-run='true'] .ckbs-watch-arc-left {
+  animation: ckbs-arc-draw 0.9s var(--ckbs-ease) 1.3s forwards;
+}
+
+@keyframes ckbs-arc-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.ckbs-watch-today {
+  opacity: 0;
+}
+
+.ckbs-watch-wrap[data-run='true'] .ckbs-watch-today {
+  animation: ckbs-live-fade 0.4s var(--ckbs-ease) 1.15s forwards;
+}
+
+.ckbs-watch-jewel-in {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.2);
+  opacity: 0;
+}
+
+.ckbs-watch-wrap[data-run='true'] .ckbs-watch-jewel-in {
+  animation: ckbs-jewel-pop 0.48s cubic-bezier(0.22, 1.25, 0.36, 1) calc(1.05s + var(--i, 0) * 70ms) forwards;
+}
+
+@keyframes ckbs-jewel-pop {
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.ckbs-watch-jewel {
+  cursor: pointer;
+}
+
+.ckbs-watch-jewel[data-on='true'] .ckbs-watch-jewel-in {
+  transform: scale(1.24);
+}
+
+.ckbs-watch-grip {
+  cursor: grab;
+}
+
+.ckbs-watch-wrap[data-dragging='true'] .ckbs-watch-grip {
+  cursor: grabbing;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .ckbs-deadline-words[data-run] *,
+  .ckbs-watch-wrap,
+  .ckbs-watch-year-arrive,
+  .ckbs-watch-year,
+  .ckbs-watch-live,
+  .ckbs-watch-arc-gone,
+  .ckbs-watch-arc-left,
+  .ckbs-watch-today,
+  .ckbs-watch-jewel-in,
+  .ckbs-watch-seconds,
+  .ckbs-watch-hand-hour,
+  .ckbs-watch-hand-minute,
+  .ckbs-watch-hand-set,
+  .ckbs-watch-date-text[data-roll='true'] {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    stroke-dashoffset: 0 !important;
+    transform: none !important;
+  }
+}

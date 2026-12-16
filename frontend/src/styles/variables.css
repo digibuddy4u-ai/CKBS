@@ -1,0 +1,31 @@
+:root {
+  /* CKBS Brand Palette — Deep Navy, Royal Blue & Bright Cyan */
+  --ckbs-navy: #061535;
+  --ckbs-navy-deep: #040d22;
+  --ckbs-navy-mid: #09214d;
+  --ckbs-royal: #105991;
+  --ckbs-cyan: #18bdeb;
+  --ckbs-cyan-soft: #6be2ff;
+  --ckbs-white: #ffffff;
+  --ckbs-light: #f4f8fc;
+  --ckbs-ink: #061535;
+  --ckbs-ink-muted: rgba(6, 21, 53, 0.72);
+  --ckbs-line: rgba(6, 21, 53, 0.1);
+  --ckbs-line-dark: rgba(255, 255, 255, 0.12);
+
+  /* Layout & Spacing */
+  --ckbs-rail: 1440px;
+  --ckbs-gutter: clamp(18px, 4.5vw, 72px);
+  --ckbs-header-h: 88px;
+  --ckbs-board-r: clamp(24px, 2.8vw, 40px);
+  --ckbs-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Typography */
+  --font-sans: 'Montserrat', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --ckbs-header-h: 74px;
+  }
+}

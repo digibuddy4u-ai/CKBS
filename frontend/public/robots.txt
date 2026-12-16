@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Update sitemap URL with confirmed production domain
+Sitemap: https://www.ckbs.ae/sitemap.xml

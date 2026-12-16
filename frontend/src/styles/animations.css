@@ -1,0 +1,184 @@
+/* Reusable CSS keyframes & transition utilities (compositor-friendly) */
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes ckbs-pulse-ring {
+    0% {
+      transform: scale(0.74);
+      opacity: 0.42;
+    }
+    70% {
+      opacity: 0.14;
+    }
+    100% {
+      transform: scale(1.22);
+      opacity: 0;
+    }
+  }
+
+  @keyframes ckbs-breathe {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.035);
+    }
+  }
+
+  @keyframes ckbs-glow-breathe {
+    0%,
+    100% {
+      opacity: 0.65;
+      transform: scale(0.96);
+    }
+    50% {
+      opacity: 0.95;
+      transform: scale(1.05);
+    }
+  }
+
+  @keyframes ckbs-dash-flow {
+    from {
+      stroke-dashoffset: 0;
+    }
+    to {
+      stroke-dashoffset: -120;
+    }
+  }
+
+  @keyframes ckbs-dash-flow-reverse {
+    from {
+      stroke-dashoffset: 0;
+    }
+    to {
+      stroke-dashoffset: 120;
+    }
+  }
+
+  @keyframes ckbs-marquee {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  @keyframes ckbs-marquee-reverse {
+    from {
+      transform: translate3d(-50%, 0, 0);
+    }
+    to {
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .animate-ckbs-pulse {
+    animation: ckbs-pulse-ring 4.2s var(--ckbs-ease) infinite;
+    transform-origin: center;
+  }
+
+  .animate-ckbs-pulse-delayed {
+    animation: ckbs-pulse-ring 4.2s var(--ckbs-ease) 2.1s infinite;
+    transform-origin: center;
+  }
+
+  .animate-ckbs-breathe {
+    animation: ckbs-breathe 5.2s ease-in-out infinite;
+  }
+
+  .animate-ckbs-glow {
+    animation: ckbs-glow-breathe 6s ease-in-out infinite;
+  }
+
+  .animate-ckbs-dash {
+    animation: ckbs-dash-flow 18s linear infinite;
+  }
+
+  .animate-ckbs-dash-reverse {
+    animation: ckbs-dash-flow-reverse 14s linear infinite;
+  }
+
+  .animate-ckbs-marquee {
+    animation: ckbs-marquee 32s linear infinite;
+  }
+
+  .animate-ckbs-marquee-reverse {
+    animation: ckbs-marquee-reverse 34s linear infinite;
+  }
+}
+
+/* Signature sweep-up button fill — Deep Navy, Royal Blue & Cyan theme */
+.ckbs-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color 0.35s var(--ckbs-ease),
+    border-color 0.35s var(--ckbs-ease),
+    box-shadow 0.35s var(--ckbs-ease),
+    transform 0.25s var(--ckbs-ease);
+}
+
+.ckbs-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translateY(102%);
+  transition: transform 0.38s var(--ckbs-ease);
+  border-radius: inherit;
+}
+
+.ckbs-btn--primary::before {
+  background-color: #ffffff;
+}
+
+.ckbs-btn--ghost::before {
+  background-color: #ffffff;
+}
+
+.ckbs-btn--dark::before {
+  background-color: #105991;
+}
+
+@media (hover: hover) {
+  .ckbs-btn:hover::before,
+  .ckbs-btn:focus-visible::before {
+    transform: translateY(0);
+  }
+
+  .ckbs-btn--primary:hover,
+  .ckbs-btn--primary:focus-visible {
+    color: #061535;
+    box-shadow: 0 14px 34px -8px rgba(24, 189, 235, 0.45);
+  }
+
+  .ckbs-btn--ghost:hover,
+  .ckbs-btn--ghost:focus-visible {
+    color: #061535;
+    border-color: #ffffff;
+  }
+
+  .ckbs-btn--dark:hover,
+  .ckbs-btn--dark:focus-visible {
+    color: #ffffff;
+  }
+}
+
+.ckbs-btn:active {
+  transform: scale(0.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ckbs-btn::before {
+    transition: opacity 0.15s ease;
+    transform: translateY(0);
+    opacity: 0;
+  }
+
+  .ckbs-btn:hover::before,
+  .ckbs-btn:focus-visible::before {
+    opacity: 1;
+  }
+}

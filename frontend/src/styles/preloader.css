@@ -1,0 +1,245 @@
+/* Receipt Printer Preloader Styles (Deep Navy, Royal Blue & Cyan Theme) */
+
+.ckbs-preloader-root {
+  position: fixed;
+  inset: 0;
+  z-index: 960;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: all;
+}
+
+.ckbs-preloader-panel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ckbs-preloader-stage {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  margin-top: -4vh;
+}
+
+@media (max-height: 700px) {
+  .ckbs-preloader-stage {
+    transform: scale(0.88);
+    margin-top: -2vh;
+  }
+}
+
+@media (max-height: 560px) {
+  .ckbs-preloader-stage {
+    transform: scale(0.76);
+  }
+}
+
+/* Royal-to-Navy Printer Slot with Blinking Cyan LED */
+.ckbs-preloader-slot {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 392px;
+  height: 46px;
+  padding: 0 18px;
+  border-radius: 14px 14px 10px 10px;
+  background: linear-gradient(180deg, #105991 0%, #093561 58%, #061535 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 20px 40px -12px rgba(2, 8, 24, 0.65);
+}
+
+.ckbs-preloader-slot::after {
+  content: '';
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: #020816;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.9);
+}
+
+@media (max-width: 440px) {
+  .ckbs-preloader-slot {
+    width: 304px;
+    height: 42px;
+    padding: 0 14px;
+  }
+
+  .ckbs-preloader-slot::after {
+    left: 14px;
+    right: 14px;
+  }
+}
+
+.ckbs-preloader-brandmark {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.8);
+  text-transform: lowercase;
+  margin-bottom: 3px;
+}
+
+@keyframes ckbs-led-blink {
+  0%,
+  49% {
+    opacity: 1;
+    box-shadow: 0 0 12px 3px rgba(24, 189, 235, 0.85);
+  }
+  50%,
+  100% {
+    opacity: 0.35;
+    box-shadow: 0 0 2px rgba(24, 189, 235, 0.25);
+  }
+}
+
+.ckbs-preloader-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #18bdeb;
+  margin-bottom: 3px;
+  animation: ckbs-led-blink 0.5s steps(2, jump-none) infinite;
+}
+
+/* Expanding Thermal Receipt Wrapper */
+.ckbs-preloader-wrap {
+  position: relative;
+  z-index: 3;
+  width: 330px;
+  height: 0;
+  margin-top: -11px;
+  overflow: hidden;
+  filter: drop-shadow(0 20px 34px rgba(2, 8, 24, 0.48));
+  will-change: height, transform;
+}
+
+@media (max-width: 440px) {
+  .ckbs-preloader-wrap {
+    width: 274px;
+  }
+}
+
+/* Tactile Paper with Serrated Edges */
+.ckbs-preloader-paper {
+  position: relative;
+  padding: 24px 24px 28px;
+  background: #fbfaf6;
+  color: #061535;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  line-height: 20px;
+  transform-origin: top center;
+  will-change: transform;
+
+  -webkit-mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 9px) no-repeat,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 16px 10px repeat-x;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 9px) no-repeat,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 16px 10px repeat-x;
+}
+
+.ckbs-preloader-paper[data-torn='true'] {
+  -webkit-mask:
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 16px 10px repeat-x,
+    linear-gradient(#000 0 0) center / 100% calc(100% - 18px) no-repeat,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 16px 10px repeat-x;
+  mask:
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 16px 10px repeat-x,
+    linear-gradient(#000 0 0) center / 100% calc(100% - 18px) no-repeat,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 16px 10px repeat-x;
+}
+
+@media (max-width: 440px) {
+  .ckbs-preloader-paper {
+    padding: 20px 18px 24px;
+    font-size: 11.5px;
+    line-height: 18px;
+  }
+}
+
+.ckbs-preloader-line {
+  opacity: 0.1;
+  transition: opacity 0.12s linear;
+}
+
+.ckbs-preloader-line[data-on='true'] {
+  opacity: 1;
+}
+
+.ckbs-preloader-rule {
+  height: 1.5px;
+  margin: 10px 0;
+  background: linear-gradient(90deg, #a9b4c2 50%, transparent 0) 50% / 10px 1.5px repeat-x;
+}
+
+.ckbs-preloader-dots {
+  flex: 1;
+  margin: 0 8px;
+  border-bottom: 1.5px dotted #b7c2d0;
+  transform: translateY(-4px);
+}
+
+.ckbs-preloader-check {
+  opacity: 0;
+  transform: translateX(-4px);
+  color: #4b5d73;
+  font-weight: 700;
+  transition:
+    opacity 0.16s ease-out,
+    transform 0.16s ease-out,
+    color 0.2s ease-out;
+}
+
+.ckbs-preloader-check[data-on='true'] {
+  opacity: 1;
+  transform: translateX(0);
+  color: #105991;
+}
+
+.ckbs-preloader-stamp {
+  display: inline-block;
+  padding: 5px 14px;
+  border: 2px solid #105991;
+  border-radius: 6px;
+  color: #105991;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.6) rotate(-14deg);
+}
+
+.ckbs-preloader-barcode {
+  height: 36px;
+  margin-top: 8px;
+  background: repeating-linear-gradient(
+    90deg,
+    #061535 0 2px,
+    transparent 2px 4px,
+    #061535 4px 7px,
+    transparent 7px 9px,
+    #061535 9px 10px,
+    transparent 10px 13px,
+    #061535 13px 16px,
+    transparent 16px 18px,
+    #061535 18px 19px,
+    transparent 19px 22px
+  );
+  opacity: 0.88;
+}
