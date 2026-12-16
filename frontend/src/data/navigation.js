@@ -110,12 +110,6 @@ export const primaryNavigation = [
     href: '/about-us',
     columns: null,
   },
-  {
-    id: 'contact-us',
-    label: 'Contact Us',
-    href: '#contact',
-    columns: null,
-  },
 ];
 
 export const megaMenuQuickLinks = [
