@@ -101,7 +101,7 @@ export const primaryNavigation = [
   {
     id: 'faq',
     label: 'FAQ',
-    href: '#faq',
+    href: '/faq',
     columns: null,
   },
   {

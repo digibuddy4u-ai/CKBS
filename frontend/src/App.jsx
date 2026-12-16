@@ -21,6 +21,7 @@ const ZohoIntegration = lazy(() => import('./pages/ZohoIntegration'));
 const CustomizedBackOffice = lazy(() => import('./pages/CustomizedBackOffice'));
 const UaePackages = lazy(() => import('./pages/UaePackages'));
 const GlobalPackages = lazy(() => import('./pages/GlobalPackages'));
+const FaqPage = lazy(() => import('./pages/FaqPage'));
 const AboutUs = lazy(() => import('./pages/AboutUs'));
 const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
 const NotFound = lazy(() => import('./pages/NotFound'));
@@ -80,6 +81,7 @@ export default function App() {
                 <Route path="/uae-packages" element={<UaePackages />} />
                 <Route path="/global-packages" element={<GlobalPackages />} />
                 <Route path="/international-packages" element={<GlobalPackages />} />
+                <Route path="/faq" element={<FaqPage />} />
                 <Route path="/about-us" element={<AboutUs />} />
                 <Route path="/contact" element={<Navigate to="/#contact" replace />} />
                 <Route path="/services/:slug" element={<ServiceDetail />} />

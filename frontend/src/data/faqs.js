@@ -17,45 +17,24 @@ export const faqsData = [
       'Yes. Every person conducting business in the UAE must keep accounting records and commercial books, whether or not they are registered for VAT or corporate tax (Federal Decree-Law No. 28 of 2022, Art. 4). Corporate tax registration and returns are built on those books.',
   },
   {
-    id: 'keep-books-duration',
+    id: 'why-backlog-matters',
     number: '03',
-    question: 'How long must we keep our books?',
+    question: 'Why does a backlog matter to a business?',
     answer:
-      'Corporate tax records for at least 7 years after the end of the tax period, other tax records for at least 5 years, and VAT records on real estate for 15 years. Keep them longer while an audit, a dispute or a refund claim is open.',
+      'Without current books, management decides without numbers, VAT and corporate tax returns rest on estimates, and the audit cannot start. Every business in the UAE must keep accounting records, and not keeping them costs AED 10,000 per violation, or AED 20,000 for a repeat within 24 months. The longer a backlog runs, the harder the missing documents are to find.',
   },
   {
-    id: 'existing-software',
+    id: 'backlog-duration',
     number: '04',
-    question: 'Can you work in the accounting software we already use?',
+    question: 'How long does backlog accounting take?',
     answer:
-      'Yes. CKBS is a Zoho Authorized Partner and also works in Xero, QuickBooks and Tally. If you have no software yet, setup of Zoho Books and training for your team are included in every package.',
+      'It depends on how many months are missing, how many transactions and accounts there are, and how quickly the documents arrive. We agree the order of work at the start, beginning with whatever has a deadline, such as an overdue VAT or corporate tax return.',
   },
   {
-    id: 'books-months-behind',
+    id: 'vat-filed-on-estimates',
     number: '05',
-    question: 'Our books are months behind. Can you still take them on?',
+    question: 'Our VAT returns were filed on estimates. What happens now?',
     answer:
-      'Yes. We bring the books up to date first, working from bank statements and source documents, then move to the monthly cycle. If years are missing, that is backlog accounting, and we scope it separately.',
-  },
-  {
-    id: 'choose-bookkeeping-firm',
-    number: '06',
-    question: 'How do we choose a bookkeeping firm in Dubai?',
-    answer:
-      'Look for accounting and tax specialists who also prepare and file your VAT and corporate tax, so the books and the returns agree. Ask who oversees the work (at CKBS, a dedicated engagement lead on every account), whether the records stay yours, and whether they work in your software.',
-  },
-  {
-    id: 'records-ownership',
-    number: '07',
-    question: 'What happens to our records if we move to another firm?',
-    answer:
-      'They are yours. If you leave, CKBS hands every record and document back within 7 working days.',
-  },
-  {
-    id: 'fta-outsourced-bookkeeping',
-    number: '08',
-    question: 'Does the FTA accept outsourced bookkeeping?',
-    answer:
-      "Yes. A business may engage a third party to keep its records, but it remains legally responsible for them (FTA Decision No. 4 of 2026, Art. 4). That is why the copies we keep meet the FTA's standard: complete, legible, every page in order.",
+      'We rebuild the books and compare them with what was filed. Where a return was wrong, the error has to be corrected, often by a voluntary disclosure, which costs 1% a month on the tax difference. If the FTA notifies an audit first, the penalty becomes a fixed 15% plus 1% a month, so acting first costs less. We explain the options before anything is filed.',
   },
 ];
