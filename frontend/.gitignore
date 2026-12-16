@@ -6,8 +6,7 @@ npm-debug.log*
 # Dependencies
 node_modules
 
-# Build outputs
-dist
+# Build outputs (dist tracked for deployment)
 dist-ssr
 
 # Local env
