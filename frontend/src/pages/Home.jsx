@@ -1,7 +1,6 @@
-import { useCallback, useRef, useState } from 'react';
+import { useRef } from 'react';
 import { Helmet } from 'react-helmet-async';
 import PageTransition from '../components/animations/PageTransition';
-import ReceiptPreloader from '../components/animations/ReceiptPreloader';
 import Footer from '../components/layout/Footer';
 import Header from '../components/layout/Header';
 import WhatsAppButton from '../components/layout/WhatsAppButton';
@@ -19,13 +18,8 @@ import { siteConfig } from '../config/siteConfig';
  * CKBS Homepage assembling the Receipt Printer Preloader, Panels 01–03,
  * and placeholders for the approved navigation pages.
  */
-export default function Home() {
+export default function Home({ introReady = true }) {
   const headerRef = useRef(null);
-  const [introReady, setIntroReady] = useState(false);
-
-  const handleHeroStart = useCallback(() => {
-    setIntroReady(true);
-  }, []);
 
   return (
     <PageTransition>
@@ -38,9 +32,6 @@ export default function Home() {
         <meta property="og:description" content={siteConfig.description} />
         <meta property="og:url" content={`${siteConfig.url}/`} />
       </Helmet>
-
-      {/* Receipt Printer Load / Refresh Transition */}
-      <ReceiptPreloader onHeroStart={handleHeroStart} />
 
       {/* Accessible Skip Link */}
       <a
