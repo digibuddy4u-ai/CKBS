@@ -147,7 +147,7 @@ export default function ExternalAudit() {
         <title>External Audit in Dubai &amp; UAE | CKBS — Chapa Kazi Business Services</title>
         <meta
           name="description"
-          content="An opinion on your accounts. Mainland LLCs, free zone renewals, and UAE corporate tax audits above AED 50 million under IFRS."
+          content="Strengthen your business credibility with CKBS's external audit support. We help businesses prepare accurate financial statements, coordinate with independent auditors and meet applicable UAE regulatory requirements."
         />
       </Helmet>
 
@@ -178,14 +178,14 @@ export default function ExternalAudit() {
 
                 <h1 className="text-[2.2rem] sm:text-[3rem] lg:text-[3.5rem] font-extrabold leading-[1.06] tracking-[-0.03em] text-white">
                   <TextReveal delay={0.05}>
-                    <span>An opinion on your accounts.</span>
+                    <span>Building trust through reliable financial reporting.</span>
                   </TextReveal>
                 </h1>
 
                 <p className="mt-5 max-w-[33rem] text-[15.5px] sm:text-[17px] leading-[1.68] text-white/78">
-                  Mainland LLCs and joint stock companies need an audit every year, and
-                  corporate tax requires one above AED 50 million of revenue. Our engagement
-                  partner signs the report.
+                  Strengthen your business credibility with CKBS&apos;s external audit support. We
+                  help businesses prepare accurate financial statements, coordinate with independent
+                  auditors and meet applicable UAE regulatory requirements.
                 </p>
 
                 <div className="mt-8 flex flex-wrap items-center gap-3.5">

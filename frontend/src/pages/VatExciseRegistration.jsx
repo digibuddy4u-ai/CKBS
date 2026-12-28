@@ -578,7 +578,7 @@ export default function VatExciseRegistration() {
         <title>VAT &amp; Excise Registration in Dubai, UAE | CKBS — Chapa Kazi Business Services</title>
         <meta
           name="description"
-          content="UAE VAT & excise registration on EmaraTax. CKBS calculates your rolling 12-month AED 375,000 threshold date, prepares supporting records, and files cleanly."
+          content="Get your UAE VAT and Excise Tax registration handled with ease. CKBS assesses your registration eligibility, reviews your business activities, prepares the required documentation and manages your application through EmaraTax."
         />
       </Helmet>
 
@@ -616,14 +616,14 @@ export default function VatExciseRegistration() {
 
               <TextReveal triggerOnScroll={false}>
                 <h1 className="text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[54px]">
-                  Registered on the right date.
+                  Expert registration support at every step.
                 </h1>
               </TextReveal>
 
               <p className="mt-5 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
-                A UAE business must register once taxable supplies and imports pass AED
-                375,000 in 12 months, applying within 30 days. We work out from when,
-                then file the application.
+                Get your UAE VAT and Excise Tax registration handled with ease. CKBS assesses
+                your registration eligibility, reviews your business activities, prepares the
+                required documentation and manages your application through EmaraTax.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">

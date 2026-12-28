@@ -10,9 +10,9 @@ export const serviceDetailsBySlug = {
     transitionSubtitle: 'Registered when the threshold says so',
     dotSymbol: '375K',
     breadcrumb: 'Statutory',
-    heroHeadline: 'Registered on the right date.',
+    heroHeadline: 'Expert registration support at every step.',
     heroDescription:
-      'A UAE business must register once taxable supplies and imports pass AED 375,000 in 12 months, applying within 30 days. We work out from when, then file the application.',
+      'Get your UAE VAT and Excise Tax registration handled with ease. CKBS assesses your registration eligibility, reviews your business activities, prepares the required documentation and manages your application through EmaraTax.',
   },
   'vat-consultancy': {
     slug: 'vat-consultancy',
@@ -20,9 +20,9 @@ export const serviceDetailsBySlug = {
     transitionSubtitle: 'Advice before the transaction, not after',
     dotSymbol: '5%',
     breadcrumb: 'VAT consultancy',
-    heroHeadline: 'The right VAT on every supply.',
+    heroHeadline: 'Expert VAT guidance. Simplified compliance.',
     heroDescription:
-      'VAT is 5% on most supplies; registration is required once taxable supplies and imports pass AED 375,000 in 12 months. We advise before transactions happen, then register and file.',
+      'Navigate UAE VAT requirements with confidence. CKBS provides professional support for VAT registration, transaction classification, input tax recovery and return filing, helping your business reduce compliance risks and manage its tax obligations efficiently.',
   },
   'corporate-tax-filing': {
     slug: 'corporate-tax-filing',
@@ -30,9 +30,9 @@ export const serviceDetailsBySlug = {
     transitionSubtitle: 'The return, nine months after year end',
     dotSymbol: '9M',
     breadcrumb: 'Corporate tax filing',
-    heroHeadline: 'From trial balance to a filed return.',
+    heroHeadline: 'Expert tax filing for UAE businesses.',
     heroDescription:
-      'The return and the tax are both due nine months after the period ends. We test every relief and election and file on EmaraTax.',
+      'Simplify your UAE Corporate Tax filing with CKBS. We review your financial records, calculate taxable income, assess applicable deductions and reliefs, and submit your tax return through EmaraTax within the required deadline.',
   },
   'corporate-tax-registration': {
     slug: 'corporate-tax-registration',
@@ -40,9 +40,9 @@ export const serviceDetailsBySlug = {
     transitionSubtitle: 'Your TRN, on time',
     dotSymbol: 'TRN',
     breadcrumb: 'Corporate tax registration',
-    heroHeadline: 'A tax number for every entity, on time.',
+    heroHeadline: 'Start your corporate tax journey with confidence.',
     heroDescription:
-      'Every company must register, even one expecting to pay nothing: a new company has three months, and missing the date costs a flat AED 10,000. We file on EmaraTax.',
+      'Simplify your UAE Corporate Tax registration with CKBS. From reviewing your registration requirements and preparing documents to submitting your application through EmaraTax, we help your business meet applicable deadlines and avoid unnecessary penalties.',
   },
   'payroll-outsourcing': {
     slug: 'payroll-outsourcing',
@@ -50,9 +50,9 @@ export const serviceDetailsBySlug = {
     transitionSubtitle: 'Salaries through WPS, payslips, gratuity accrued',
     dotSymbol: 'WPS',
     breadcrumb: 'Payroll outsourcing',
-    heroHeadline: 'Every salary paid on time, through WPS.',
+    heroHeadline: 'Reliable payroll management for every pay cycle.',
     heroDescription:
-      'We run the payroll cycle: confirm changes, prepare payroll for your approval and issue payslips. Gratuity is accrued monthly, so the liability is in the books before anyone leaves.',
+      'Simplify your payroll operations with CKBS. From salary calculations and WPS processing to payslip generation and gratuity management, we help your business maintain accurate payroll records and meet UAE compliance requirements.',
   },
   'cfo-services': {
     slug: 'cfo-services',
@@ -60,9 +60,9 @@ export const serviceDetailsBySlug = {
     transitionSubtitle: 'Budgets, forecasts and board reporting, part-time',
     dotSymbol: 'CFO',
     breadcrumb: 'CFO services',
-    heroHeadline: 'Finance leadership, part-time.',
+    heroHeadline: 'Smarter financial decisions. Stronger business growth.',
     heroDescription:
-      'We place an experienced adviser with your management as a virtual CFO for budgets, forecasts, cash, controls and board reporting, without a permanent CFO on the payroll.',
+      "Empower your business with CKBS's outsourced CFO services. From financial planning and budgeting to cash flow management, forecasting and performance reporting, we help your management make informed decisions and drive sustainable business growth.",
   },
   'internal-audit': {
     slug: 'internal-audit',
@@ -70,9 +70,9 @@ export const serviceDetailsBySlug = {
     transitionSubtitle: 'Controls tested before someone else tests them',
     dotSymbol: 'RISK',
     breadcrumb: 'Internal audit',
-    heroHeadline: 'Controls tested, risks ranked.',
+    heroHeadline: 'Reduce risks. Improve operational efficiency.',
     heroDescription:
-      'Listed companies, banks and insurers must have internal audit; most others choose it. We give the board an independent view of whether processes work, before the external auditor does.',
+      "Protect your business with CKBS's internal audit services. We evaluate operational processes, identify potential risks and assess internal controls to improve efficiency, accountability and corporate governance.",
   },
   'external-audit': {
     slug: 'external-audit',
@@ -80,9 +80,9 @@ export const serviceDetailsBySlug = {
     transitionSubtitle: 'Audited financial statements under IFRS',
     dotSymbol: 'IFRS',
     breadcrumb: 'External audit',
-    heroHeadline: 'An opinion on your accounts.',
+    heroHeadline: 'Building trust through reliable financial reporting.',
     heroDescription:
-      'Mainland LLCs and joint stock companies need an audit every year, and corporate tax requires one above AED 50 million of revenue. Our engagement partner signs the report.',
+      "Strengthen your business credibility with CKBS's external audit support. We help businesses prepare accurate financial statements, coordinate with independent auditors and meet applicable UAE regulatory requirements.",
   },
   'backlog-accounting': {
     slug: 'backlog-accounting',
@@ -90,9 +90,9 @@ export const serviceDetailsBySlug = {
     transitionSubtitle: 'Historical ledgers rebuilt, reconciled and closed',
     dotSymbol: '26/43',
     breadcrumb: 'Reconciliation & backlog accounting',
-    heroHeadline: 'Books brought up to date and closed.',
+    heroHeadline: 'Clear your backlog. Get your accounts back on track.',
     heroDescription:
-      'If your records have fallen behind, we rebuild them from bank statements and source documents, reconcile every account, then file the overdue VAT and corporate tax returns.',
+      'Behind on your bookkeeping? CKBS helps restore incomplete financial records, reconcile outstanding transactions and prepare your accounts for UAE VAT and Corporate Tax compliance.',
   },
   bookkeeping: {
     slug: 'bookkeeping',
@@ -100,9 +100,9 @@ export const serviceDetailsBySlug = {
     transitionSubtitle: 'Every transaction posted and reconciled',
     dotSymbol: 'Dr/Cr',
     breadcrumb: 'Bookkeeping services',
-    heroHeadline: 'Books that close every month.',
+    heroHeadline: 'Accurate books. Clear financial insights.',
     heroDescription:
-      'Every UAE business must keep accounting records, tax-registered or not. We post transactions and reconcile every bank and card account, so your returns and auditor use the same numbers.',
+      'Stay in control of your business finances with reliable bookkeeping and monthly account reconciliation. CKBS keeps your financial records organised, up to date and ready for tax reporting and audits.',
     liveFeed: {
       feedTitle: 'BANK FEED · OCTOBER',
       postedTitle: 'POSTED TO',

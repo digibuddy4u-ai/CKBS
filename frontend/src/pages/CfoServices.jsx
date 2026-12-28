@@ -148,7 +148,7 @@ export default function CfoServices() {
         <title>CFO Services in Dubai &amp; UAE | CKBS — Chapa Kazi Business Services</title>
         <meta
           name="description"
-          content="Finance leadership, part-time. Virtual CFO services for budgets, 13-week cash forecasts, internal controls, and board reporting in Dubai."
+          content="Empower your business with CKBS's outsourced CFO services. From financial planning and budgeting to cash flow management, forecasting and performance reporting, we help your management make informed decisions and drive sustainable business growth."
         />
       </Helmet>
 
@@ -179,14 +179,15 @@ export default function CfoServices() {
 
                 <h1 className="text-[2.2rem] sm:text-[3rem] lg:text-[3.5rem] font-extrabold leading-[1.06] tracking-[-0.03em] text-white">
                   <TextReveal delay={0.05}>
-                    <span>Finance leadership, part-time.</span>
+                    <span>Smarter financial decisions. Stronger business growth.</span>
                   </TextReveal>
                 </h1>
 
                 <p className="mt-5 max-w-[33rem] text-[15.5px] sm:text-[17px] leading-[1.68] text-white/78">
-                  We place an experienced adviser with your management as a virtual CFO for
-                  budgets, forecasts, cash, controls and board reporting, without a
-                  permanent CFO on the payroll.
+                  Empower your business with CKBS&apos;s outsourced CFO services. From financial
+                  planning and budgeting to cash flow management, forecasting and performance
+                  reporting, we help your management make informed decisions and drive sustainable
+                  business growth.
                 </p>
 
                 <div className="mt-8 flex flex-wrap items-center gap-3.5">
