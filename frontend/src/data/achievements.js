@@ -7,7 +7,7 @@ export const achievementsData = {
   stats: [
     {
       id: 'years-of-experience',
-      value: 10,
+      value: 20,
       suffix: '+',
       label: 'Years of Experience',
       description: 'Combined leadership & advisory practice',
