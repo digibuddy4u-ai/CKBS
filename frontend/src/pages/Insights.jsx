@@ -187,6 +187,7 @@ export default function Insights() {
   const [direction, setDirection] = useState(1);
   const [isAutoPlaying, setIsAutoPlaying] = useState(false);
   const timelineRef = useRef(null);
+  const eInvoicingRoadmapRef = useRef(null);
 
   const visibleEvents =
     selectedFilter === 'All'
@@ -236,6 +237,10 @@ export default function Insights() {
 
   const handleHeroTopicClick = (topic) => {
     handleFilterChange(topic);
+    if (topic === 'E-Invoicing') {
+      eInvoicingRoadmapRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
     timelineRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
@@ -687,7 +692,11 @@ export default function Insights() {
       </section>
 
       {/* ── SECTION 4: SPECIAL HIGHLIGHTED SECTION FOR 2027 E-INVOICING ROADMAP ── */}
-      <section className="relative overflow-hidden bg-white py-20 lg:py-24">
+      <section
+        id="e-invoicing-roadmap"
+        ref={eInvoicingRoadmapRef}
+        className="relative scroll-mt-20 overflow-hidden bg-white py-20 lg:py-24"
+      >
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-[#18BDEB]/40 to-transparent"
