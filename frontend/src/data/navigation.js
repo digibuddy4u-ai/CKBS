@@ -42,6 +42,11 @@ export const primaryNavigation = [
             href: '/customized-back-office-solutions',
             description: 'Dedicated AP/AR, payroll & finance operations',
           },
+          {
+            label: 'E-Invoicing',
+            href: '/services/e-invoicing',
+            description: 'UAE 2027 readiness, ASP onboarding & software integration',
+          },
         ],
       },
     ],

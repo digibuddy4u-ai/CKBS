@@ -1,4 +1,5 @@
 import { ShieldCheck, UserCheck } from 'lucide-react';
+import EInvoicingNetworkDiagram from './EInvoicingNetworkDiagram';
 
 function AnimatedCheck({ delay = 220 }) {
   return (
@@ -490,6 +491,8 @@ export default function PracticePreviewArt({ area }) {
       return <CompliancePreview data={area.previewData} />;
     case 'advisory':
       return <AdvisoryPreview data={area.previewData} />;
+    case 'einvoicing':
+      return <EInvoicingNetworkDiagram />;
     default:
       return null;
   }

@@ -25,6 +25,9 @@ const GlobalPackages = lazy(() => import('./pages/GlobalPackages'));
 const FaqPage = lazy(() => import('./pages/FaqPage'));
 const AboutUs = lazy(() => import('./pages/AboutUs'));
 const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
+const EInvoicing = lazy(() => import('./pages/EInvoicing'));
+const EInvoicingReadiness = lazy(() => import('./pages/EInvoicingReadiness'));
+const EInvoicingCompliance = lazy(() => import('./pages/EInvoicingCompliance'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 function ScrollManager() {
@@ -92,6 +95,9 @@ export default function App() {
                 <Route path="/faq" element={<FaqPage />} />
                 <Route path="/about-us" element={<AboutUs />} />
                 <Route path="/contact" element={<Navigate to="/#contact" replace />} />
+                <Route path="/services/e-invoicing" element={<EInvoicing />} />
+                <Route path="/services/e-invoicing-readiness" element={<EInvoicingReadiness />} />
+                <Route path="/services/e-invoicing-compliance" element={<EInvoicingCompliance />} />
                 <Route path="/services/:slug" element={<ServiceDetail />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>

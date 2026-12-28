@@ -79,7 +79,9 @@ export function ServiceTransitionProvider({ children }) {
       if (hasNavigated) return;
       hasNavigated = true;
       navigateRef.current(transitionState.targetPath);
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (!transitionState.targetPath.includes('#')) {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
     }, 820);
 
     // Curved upward exit wipe revealing destination page
