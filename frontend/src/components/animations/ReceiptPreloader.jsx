@@ -17,7 +17,11 @@ const RECEIPT_ITEMS = [
  */
 export default function ReceiptPreloader({ onHeroStart, onComplete }) {
   const reducedMotion = useReducedMotion();
-  const [dismissed, setDismissed] = useState(() => reducedMotion);
+  const isBackForward =
+    typeof performance !== 'undefined' &&
+    performance.getEntriesByType?.('navigation')?.[0]?.type === 'back_forward';
+  const shouldSkip = reducedMotion || isBackForward;
+  const [dismissed, setDismissed] = useState(() => shouldSkip);
   const [torn, setTorn] = useState(false);
 
   const rootRef = useRef(null);
@@ -50,14 +54,14 @@ export default function ReceiptPreloader({ onHeroStart, onComplete }) {
   }, []);
 
   useEffect(() => {
-    if (reducedMotion) {
+    if (shouldSkip) {
       onHeroStart?.();
       onComplete?.();
     }
-  }, [reducedMotion, onHeroStart, onComplete]);
+  }, [shouldSkip, onHeroStart, onComplete]);
 
   useLayoutEffect(() => {
-    if (reducedMotion || dismissed) return undefined;
+    if (shouldSkip || dismissed) return undefined;
 
     const wrap = wrapRef.current;
     const paper = paperRef.current;
@@ -86,18 +90,18 @@ export default function ReceiptPreloader({ onHeroStart, onComplete }) {
 
       const navType = performance.getEntriesByType?.('navigation')?.[0]?.type;
       const isRefresh = navType === 'reload';
-      // Hold ~2.4s after stamping on initial visit so users can read the receipt; keep 0s extra hold on refresh
-      const holdAfterStamp = isRefresh ? 0 : 2.4;
+      // Keep the preloader fast on both refresh and initial load
+      const holdAfterStamp = isRefresh ? 0 : 0.45;
 
       const tl = gsap.timeline({ paused: true });
 
-      // Stage 1: Fast pulsed thermal receipt feed downward (50ms -> 670ms)
+      // Stage 1: Fast pulsed thermal receipt feed downward
       const feedState = { progress: 0 };
       tl.to(
         feedState,
         {
           progress: 1,
-          duration: 0.62,
+          duration: 0.42,
           ease: 'none',
           onUpdate: () => {
             const p = feedState.progress;
@@ -129,32 +133,32 @@ export default function ReceiptPreloader({ onHeroStart, onComplete }) {
         0.05
       );
 
-      // Stage 2: "IN ORDER" stamp slam (680ms -> 900ms)
+      // Stage 2: "IN ORDER" stamp slam
       tl.fromTo(
         stamp,
         { autoAlpha: 0, scale: 1.6, rotate: -14 },
-        { autoAlpha: 1, scale: 1, rotate: -6, duration: 0.22, ease: 'back.out(2.4)' },
-        0.68
+        { autoAlpha: 1, scale: 1, rotate: -6, duration: 0.16, ease: 'back.out(2.4)' },
+        0.48
       );
 
       // Stage 3: Paper nudge + serrated tear
       tl.to(
         paper,
-        { y: 10, rotate: -2.2, duration: 0.08, ease: 'power2.out' },
-        0.9 + holdAfterStamp
+        { y: 10, rotate: -2.2, duration: 0.06, ease: 'power2.out' },
+        0.65 + holdAfterStamp
       );
-      tl.call(() => setTorn(true), null, 0.94 + holdAfterStamp);
+      tl.call(() => setTorn(true), null, 0.68 + holdAfterStamp);
 
       // Stage 4: Receipt drops down off screen & printer slot fades up
       tl.to(
         wrap,
-        { y: '110vh', rotate: 7, duration: 0.36, ease: 'power2.in' },
-        0.96 + holdAfterStamp
+        { y: '110vh', rotate: 7, duration: 0.28, ease: 'power2.in' },
+        0.7 + holdAfterStamp
       );
       tl.to(
         slot,
-        { autoAlpha: 0, y: -10, duration: 0.2, ease: 'power2.in' },
-        1.02 + holdAfterStamp
+        { autoAlpha: 0, y: -10, duration: 0.16, ease: 'power2.in' },
+        0.74 + holdAfterStamp
       );
 
       // Stage 5: Curved curtain arch wipe upward
@@ -164,7 +168,7 @@ export default function ReceiptPreloader({ onHeroStart, onComplete }) {
         {
           v: 55,
           q: 105,
-          duration: 0.22,
+          duration: 0.18,
           ease: 'power3.in',
           onUpdate: () => {
             path.setAttribute(
@@ -173,7 +177,7 @@ export default function ReceiptPreloader({ onHeroStart, onComplete }) {
             );
           },
         },
-        1.06 + holdAfterStamp
+        0.78 + holdAfterStamp
       );
 
       // Trigger Hero entrance right as curtain arch clears across viewport
@@ -253,9 +257,9 @@ export default function ReceiptPreloader({ onHeroStart, onComplete }) {
       document.body.style.overflow = '';
       ctx.revert();
     };
-  }, [reducedMotion, dismissed, onHeroStart, onComplete]);
+  }, [shouldSkip, dismissed, onHeroStart, onComplete]);
 
-  if (dismissed || reducedMotion) {
+  if (dismissed || shouldSkip) {
     return null;
   }
 

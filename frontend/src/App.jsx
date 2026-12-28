@@ -1,6 +1,7 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { HelmetProvider } from 'react-helmet-async';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import ReceiptPreloader from './components/animations/ReceiptPreloader';
 import SmoothScroll from './components/animations/SmoothScroll';
 import { ServiceTransitionProvider } from './components/animations/SplitCurtainTransition';
 import Home from './pages/Home';
@@ -44,15 +45,22 @@ function ScrollManager() {
 }
 
 export default function App() {
+  const [introReady, setIntroReady] = useState(false);
+
+  const handleHeroStart = useCallback(() => {
+    setIntroReady(true);
+  }, []);
+
   return (
     <HelmetProvider>
       <BrowserRouter>
+        <ReceiptPreloader onHeroStart={handleHeroStart} />
         <ScrollManager />
         <SmoothScroll>
           <ServiceTransitionProvider>
             <Suspense fallback={null}>
               <Routes>
-                <Route path="/" element={<Home />} />
+                <Route path="/" element={<Home introReady={introReady} />} />
                 <Route path="/services/backlog-accounting" element={<BacklogAccounting />} />
                 <Route path="/services/payroll-outsourcing" element={<PayrollOutsourcing />} />
                 <Route path="/services/cfo-services" element={<CfoServices />} />

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useInView } from 'framer-motion';
-import { ArrowRight, Check, Mail, MessageCircle, Send } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown, Mail, MessageCircle, Send } from 'lucide-react';
 import { faqsData } from '../../data/faqs';
 import { siteConfig } from '../../config/siteConfig';
 const cn = (...classes) => classes.filter(Boolean).join(' ');
@@ -30,6 +30,9 @@ export default function FAQ() {
   const [dubaiTime, setDubaiTime] = useState(getDubaiTimeString);
   const [askedIds, setAskedIds] = useState([]);
   const [activeId, setActiveId] = useState(null);
+  const [openCategory, setOpenCategory] = useState(
+    () => faqsData[0]?.category || 'Bookkeeping & Backlog'
+  );
   const [isTyping, setIsTyping] = useState(false);
   const [inputValue, setInputValue] = useState('');
   const [messages, setMessages] = useState([
@@ -76,6 +79,9 @@ export default function FAQ() {
   const askFaq = useCallback(
     (faq) => {
       setActiveId(faq.id);
+      if (faq.category) {
+        setOpenCategory(faq.category);
+      }
 
       // If already asked, just highlight and scroll to the existing pair
       if (askedIds.includes(faq.id)) {
@@ -163,6 +169,17 @@ export default function FAQ() {
     }, 360);
   };
 
+  // Group FAQs by category for compact, foldable dropdown sections
+  const groupedCategories = useMemo(() => {
+    const map = new Map();
+    for (const item of faqsData) {
+      const cat = item.category || 'General';
+      if (!map.has(cat)) map.set(cat, []);
+      map.get(cat).push(item);
+    }
+    return Array.from(map.entries()).map(([name, items]) => ({ name, items }));
+  }, []);
+
   // Up to 2 remaining unasked questions shown as follow-up pills below the latest answer
   const suggestedFaqs = useMemo(() => {
     return faqsData.filter((item) => !askedIds.includes(item.id)).slice(0, 2);
@@ -189,73 +206,124 @@ export default function FAQ() {
               What companies ask us.
             </h2>
 
-            <div className="divide-y divide-[#E6EEF8] border-y border-[#E6EEF8]">
-              {faqsData.map((faq) => {
-                const isAsked = askedIds.includes(faq.id);
-                const isActive = activeId === faq.id;
+            <div className="space-y-3">
+              {groupedCategories.map((group) => {
+                const isGroupOpen = openCategory === group.name;
+                const hasActive = group.items.some((item) => item.id === activeId);
 
                 return (
-                  <button
-                    key={faq.id}
-                    type="button"
-                    onClick={() => askFaq(faq)}
-                    data-asked={isAsked}
-                    data-active={isActive}
+                  <div
+                    key={group.name}
                     className={cn(
-                      'group relative flex w-full items-center gap-3.5 px-3 py-3.5 text-left transition-all duration-250 cursor-pointer',
-                      isActive
-                        ? 'bg-[#EAF4FC] rounded-xl my-0.5'
-                        : 'hover:bg-[#F5F9FE]'
+                      'overflow-hidden rounded-2xl border transition-colors duration-250',
+                      isGroupOpen || hasActive
+                        ? 'border-[#CBE2F6] bg-white shadow-[0_10px_28px_-18px_rgba(16,89,145,0.28)]'
+                        : 'border-[#E6EEF8] bg-[#FAFCFF] hover:border-[#CBE2F6]'
                     )}
                   >
-                    {/* Left active vertical indicator */}
-                    {isActive && (
-                      <span
+                    <button
+                      type="button"
+                      onClick={() => setOpenCategory(isGroupOpen ? null : group.name)}
+                      aria-expanded={isGroupOpen}
+                      className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors hover:bg-[#F4F8FC] cursor-pointer"
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <span className="text-[14px] font-bold text-[#061535]">
+                          {group.name}
+                        </span>
+                        <span className="rounded-full bg-[#EAF4FC] px-2 py-0.5 text-[11px] font-bold text-[#105991]">
+                          {group.items.length}
+                        </span>
+                      </div>
+
+                      <ChevronDown
+                        className={cn(
+                          'h-4 w-4 shrink-0 text-[#105991] transition-transform duration-250',
+                          isGroupOpen && 'rotate-180'
+                        )}
                         aria-hidden="true"
-                        className="absolute left-0 top-2 bottom-2 w-[3px] rounded-full bg-[#105991]"
                       />
-                    )}
+                    </button>
 
-                    {/* Number / Checkmark Badge */}
-                    <span
-                      className={cn(
-                        'flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold transition-colors duration-250',
-                        isAsked
-                          ? 'bg-[#105991] text-white'
-                          : 'border border-[#D5E2F0] bg-white text-[#64748B] group-hover:border-[#105991]/50 group-hover:text-[#105991]'
-                      )}
-                    >
-                      {isAsked ? (
-                        <Check className="h-3.5 w-3.5 stroke-[2.5]" aria-hidden="true" />
-                      ) : (
-                        faq.number
-                      )}
-                    </span>
+                    <AnimatePresence initial={false}>
+                      {isGroupOpen && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.25, ease: [0.16, 1, 0.36, 1] }}
+                          className="overflow-hidden border-t border-[#E6EEF8]"
+                        >
+                          <div className="divide-y divide-[#E6EEF8] px-2 py-1">
+                            {group.items.map((faq) => {
+                              const isAsked = askedIds.includes(faq.id);
+                              const isActive = activeId === faq.id;
 
-                    {/* Question Label */}
-                    <span
-                      className={cn(
-                        'flex-1 text-[14px] sm:text-[14.5px] leading-snug transition-colors',
-                        isActive
-                          ? 'font-semibold text-[#061535]'
-                          : isAsked
-                          ? 'font-medium text-[#1E293B]'
-                          : 'font-normal text-[#475569] group-hover:text-[#061535]'
-                      )}
-                    >
-                      {faq.question}
-                    </span>
+                              return (
+                                <button
+                                  key={faq.id}
+                                  type="button"
+                                  onClick={() => askFaq(faq)}
+                                  data-asked={isAsked}
+                                  data-active={isActive}
+                                  className={cn(
+                                    'group relative flex w-full items-center gap-3 px-2.5 py-3 text-left transition-all duration-250 cursor-pointer',
+                                    isActive
+                                      ? 'bg-[#EAF4FC] rounded-xl my-0.5'
+                                      : 'hover:bg-[#F5F9FE] rounded-xl'
+                                  )}
+                                >
+                                  {isActive && (
+                                    <span
+                                      aria-hidden="true"
+                                      className="absolute left-0 top-2 bottom-2 w-[3px] rounded-full bg-[#105991]"
+                                    />
+                                  )}
 
-                    {/* Active Right Send Pill */}
-                    {isActive && (
-                      <span
-                        aria-hidden="true"
-                        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#105991] text-white shadow-sm"
-                      >
-                        <Send className="h-3.5 w-3.5 -translate-x-[0.5px]" />
-                      </span>
-                    )}
-                  </button>
+                                  <span
+                                    className={cn(
+                                      'flex h-6.5 w-6.5 shrink-0 items-center justify-center rounded-full text-[10.5px] font-semibold transition-colors duration-250',
+                                      isAsked
+                                        ? 'bg-[#105991] text-white'
+                                        : 'border border-[#D5E2F0] bg-white text-[#64748B] group-hover:border-[#105991]/50 group-hover:text-[#105991]'
+                                    )}
+                                  >
+                                    {isAsked ? (
+                                      <Check className="h-3.5 w-3.5 stroke-[2.5]" aria-hidden="true" />
+                                    ) : (
+                                      faq.number
+                                    )}
+                                  </span>
+
+                                  <span
+                                    className={cn(
+                                      'flex-1 text-[13.5px] sm:text-[14px] leading-snug transition-colors',
+                                      isActive
+                                        ? 'font-semibold text-[#061535]'
+                                        : isAsked
+                                        ? 'font-medium text-[#1E293B]'
+                                        : 'font-normal text-[#475569] group-hover:text-[#061535]'
+                                    )}
+                                  >
+                                    {faq.question}
+                                  </span>
+
+                                  {isActive && (
+                                    <span
+                                      aria-hidden="true"
+                                      className="flex h-6.5 w-6.5 shrink-0 items-center justify-center rounded-full bg-[#105991] text-white shadow-sm"
+                                    >
+                                      <Send className="h-3 w-3 -translate-x-[0.5px]" />
+                                    </span>
+                                  )}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
                 );
               })}
             </div>

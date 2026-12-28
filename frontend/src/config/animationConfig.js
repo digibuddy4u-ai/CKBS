@@ -50,10 +50,10 @@ export const animationConfig = {
   },
 
   lenis: {
-    duration: 1.15,
+    duration: 0.72,
     easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     smoothWheel: true,
-    wheelMultiplier: 0.95,
-    touchMultiplier: 1.5,
+    wheelMultiplier: 1.12,
+    touchMultiplier: 1.4,
   },
 };
