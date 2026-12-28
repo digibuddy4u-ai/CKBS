@@ -4,6 +4,36 @@
  */
 
 export const serviceDetailsBySlug = {
+  'e-invoicing': {
+    slug: 'e-invoicing',
+    title: 'UAE E-Invoicing Explained',
+    transitionSubtitle: 'Structured digital invoicing, simplified',
+    dotSymbol: 'XML',
+    breadcrumb: 'UAE E-Invoicing Explained',
+    heroHeadline: 'The future of invoicing is digital. Get ready with CKBS.',
+    heroDescription:
+      "Transform the way your business manages invoices with CKBS's UAE E-Invoicing solutions. From reviewing your business requirements to implementing compatible accounting systems, we help you prepare for a smooth and efficient transition.",
+  },
+  'e-invoicing-readiness': {
+    slug: 'e-invoicing-readiness',
+    title: 'Readiness & Registration',
+    transitionSubtitle: 'Scope, exclusions & 2027 deadlines',
+    dotSymbol: '2027',
+    breadcrumb: 'E-Invoicing Readiness & Registration',
+    heroHeadline: 'Know your scope and 2027 deadlines.',
+    heroDescription:
+      'Review UAE E-Invoicing eligibility, exclusions and key 2027 timelines, then assess your business readiness with our interactive checker and tracker.',
+  },
+  'e-invoicing-compliance': {
+    slug: 'e-invoicing-compliance',
+    title: 'Compliance & Support',
+    transitionSubtitle: 'Six-step rollout & ongoing bookkeeping',
+    dotSymbol: '6 STEPS',
+    breadcrumb: 'E-Invoicing Compliance & Support',
+    heroHeadline: 'Structured rollout and ongoing compliance support.',
+    heroDescription:
+      'From initial readiness assessment through invoice testing and monthly reconciliation, CKBS supports every step of your E-Invoicing journey.',
+  },
   'vat-excise-registration': {
     slug: 'vat-excise-registration',
     title: 'VAT & excise registration',

@@ -21,7 +21,7 @@ export default function Services() {
   const handleLinkNavigation = (event, href, fallbackSlug) => {
     if (href && href.startsWith('/services/') && serviceNav?.navigateWithCurtain) {
       event.preventDefault();
-      const targetSlug = href.replace('/services/', '') || fallbackSlug;
+      const targetSlug = href.replace('/services/', '').split('#')[0] || fallbackSlug;
       serviceNav.navigateWithCurtain(targetSlug, href);
       return;
     }

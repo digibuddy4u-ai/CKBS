@@ -188,4 +188,28 @@ export const practiceAreas = [
       footerNote: 'Return due 9 months after year end',
     },
   },
+  {
+    id: 'e-invoicing',
+    slug: 'e-invoicing',
+    stepNo: '04',
+    title: 'E-Invoicing',
+    cadence: 'Every eligible invoice',
+    description:
+      "Prepare your business for the UAE's digital invoicing transformation. CKBS helps businesses transition to structured electronic invoicing through readiness assessments, ASP onboarding, accounting software integration and ongoing compliance support.",
+    ctaLabel: 'Explore E-Invoicing',
+    ctaHref: '/services/e-invoicing',
+    subLinks: [
+      { label: 'UAE E-Invoicing Explained', href: '/services/e-invoicing' },
+      {
+        label: 'E-Invoicing Readiness & Registration',
+        href: '/services/e-invoicing-readiness',
+      },
+      {
+        label: 'E-Invoicing Compliance & Support',
+        href: '/services/e-invoicing-compliance',
+      },
+    ],
+    previewType: 'einvoicing',
+    previewData: {},
+  },
 ];
