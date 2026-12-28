@@ -217,7 +217,7 @@ export default function VatConsultancy() {
         <title>VAT Consultancy in Dubai | CKBS — Chapa Kazi Business Services</title>
         <meta
           name="description"
-          content="The right VAT on every supply. UAE VAT advisory, supply classification, supplier checks, and EmaraTax return filing in Dubai."
+          content="Navigate UAE VAT requirements with confidence. CKBS provides professional support for VAT registration, transaction classification, input tax recovery and return filing, helping your business reduce compliance risks and manage its tax obligations efficiently."
         />
       </Helmet>
 
@@ -248,14 +248,16 @@ export default function VatConsultancy() {
 
                 <h1 className="text-[2.2rem] sm:text-[3rem] lg:text-[3.5rem] font-extrabold leading-[1.06] tracking-[-0.03em] text-white">
                   <TextReveal delay={0.05}>
-                    <span>The right VAT on every supply.</span>
+                    <span className="block">Expert VAT guidance.</span>
+                    <span className="block">Simplified compliance.</span>
                   </TextReveal>
                 </h1>
 
                 <p className="mt-5 max-w-[33rem] text-[15.5px] sm:text-[17px] leading-[1.68] text-white/78">
-                  VAT is 5% on most supplies; registration is required once taxable
-                  supplies and imports pass AED 375,000 in 12 months. We advise before
-                  transactions happen, then register and file.
+                  Navigate UAE VAT requirements with confidence. CKBS provides professional support
+                  for VAT registration, transaction classification, input tax recovery and return
+                  filing, helping your business reduce compliance risks and manage its tax
+                  obligations efficiently.
                 </p>
 
                 <div className="mt-8 flex flex-wrap items-center gap-3.5">

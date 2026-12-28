@@ -11,7 +11,7 @@ import CompanyLocationsMap from './CompanyLocationsMap';
  */
 export default function Footer() {
   const whatsappDisplay = siteConfig.contact.whatsappDisplay;
-  const [openOffice, setOpenOffice] = useState('uae');
+  const [openOffice, setOpenOffice] = useState('ahmedabad');
 
   const offices = [
     {

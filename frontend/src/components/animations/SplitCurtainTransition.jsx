@@ -18,6 +18,12 @@ export function ServiceTransitionProvider({ children }) {
   const [transitionState, setTransitionState] = useState(null);
   const overlayRef = useRef(null);
   const timersRef = useRef([]);
+  const navigateRef = useRef(navigate);
+  const isTransitioningRef = useRef(false);
+
+  useEffect(() => {
+    navigateRef.current = navigate;
+  }, [navigate]);
 
   const clearTimers = () => {
     timersRef.current.forEach((id) => clearTimeout(id));
@@ -28,13 +34,16 @@ export function ServiceTransitionProvider({ children }) {
 
   const navigateWithCurtain = useCallback(
     (slug, targetPath = `/services/${slug}`) => {
+      if (isTransitioningRef.current) return;
+
       const detail = serviceDetailsBySlug[slug];
       if (!detail || reducedMotion) {
-        navigate(targetPath);
+        navigateRef.current(targetPath);
         window.scrollTo({ top: 0, behavior: 'instant' });
         return;
       }
 
+      isTransitioningRef.current = true;
       clearTimers();
       document.body.style.overflow = 'hidden';
       setTransitionState({
@@ -45,13 +54,16 @@ export function ServiceTransitionProvider({ children }) {
         targetPath,
       });
     },
-    [navigate, reducedMotion]
+    [reducedMotion]
   );
 
   useEffect(() => {
     if (!transitionState) return undefined;
     const overlay = overlayRef.current;
     if (!overlay) return undefined;
+
+    let hasNavigated = false;
+    isTransitioningRef.current = true;
 
     const ctx = gsap.context(() => {
       // Smooth arrival from bottom/fade
@@ -64,7 +76,9 @@ export function ServiceTransitionProvider({ children }) {
 
     // Navigate underneath once split curtain covers viewport & progress bar fills
     const navTimer = setTimeout(() => {
-      navigate(transitionState.targetPath);
+      if (hasNavigated) return;
+      hasNavigated = true;
+      navigateRef.current(transitionState.targetPath);
       window.scrollTo({ top: 0, behavior: 'instant' });
     }, 820);
 
@@ -77,6 +91,7 @@ export function ServiceTransitionProvider({ children }) {
         duration: 0.68,
         ease: 'power3.inOut',
         onComplete: () => {
+          isTransitioningRef.current = false;
           document.body.style.overflow = '';
           setTransitionState(null);
         },
@@ -87,10 +102,11 @@ export function ServiceTransitionProvider({ children }) {
 
     return () => {
       clearTimers();
+      isTransitioningRef.current = false;
       document.body.style.overflow = '';
       ctx.revert();
     };
-  }, [transitionState, navigate]);
+  }, [transitionState]);
 
   return (
     <ServiceNavigationContext.Provider value={{ navigateWithCurtain }}>

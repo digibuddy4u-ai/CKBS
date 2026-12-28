@@ -152,7 +152,7 @@ export default function PayrollOutsourcing() {
         <title>Payroll Outsourcing in Dubai | CKBS — Chapa Kazi Business Services</title>
         <meta
           name="description"
-          content="Every salary paid on time, through WPS. CKBS runs your monthly payroll cycle, accrues gratuity monthly, and issues compliant payslips."
+          content="Simplify your payroll operations with CKBS. From salary calculations and WPS processing to payslip generation and gratuity management, we help your business maintain accurate payroll records and meet UAE compliance requirements."
         />
       </Helmet>
 
@@ -183,14 +183,14 @@ export default function PayrollOutsourcing() {
 
                 <h1 className="text-[2.2rem] sm:text-[3rem] lg:text-[3.45rem] font-extrabold leading-[1.06] tracking-[-0.03em] text-white">
                   <TextReveal delay={0.05}>
-                    <span>Every salary paid on time, through WPS.</span>
+                    <span>Reliable payroll management for every pay cycle.</span>
                   </TextReveal>
                 </h1>
 
                 <p className="mt-5 max-w-[33rem] text-[15.5px] sm:text-[17px] leading-[1.68] text-white/78">
-                  We run the payroll cycle: confirm changes, prepare payroll for your
-                  approval and issue payslips. Gratuity is accrued monthly, so the
-                  liability is in the books before anyone leaves.
+                  Simplify your payroll operations with CKBS. From salary calculations and WPS
+                  processing to payslip generation and gratuity management, we help your business
+                  maintain accurate payroll records and meet UAE compliance requirements.
                 </p>
 
                 <div className="mt-8 flex flex-wrap items-center gap-3.5">

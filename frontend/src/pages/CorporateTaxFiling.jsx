@@ -167,7 +167,7 @@ export default function CorporateTaxFiling() {
         <title>Corporate Tax Filing in UAE | CKBS — Chapa Kazi Business Services</title>
         <meta
           name="description"
-          content="From trial balance to a filed return. Corporate tax computation, Small Business Relief elections, Free Zone testing, and EmaraTax filing in Dubai."
+          content="Simplify your UAE Corporate Tax filing with CKBS. We review your financial records, calculate taxable income, assess applicable deductions and reliefs, and submit your tax return through EmaraTax within the required deadline."
         />
       </Helmet>
 
@@ -198,13 +198,14 @@ export default function CorporateTaxFiling() {
 
                 <h1 className="text-[2.2rem] sm:text-[3rem] lg:text-[3.5rem] font-extrabold leading-[1.06] tracking-[-0.03em] text-white">
                   <TextReveal delay={0.05}>
-                    <span>From trial balance to a filed return.</span>
+                    <span>Expert tax filing for UAE businesses.</span>
                   </TextReveal>
                 </h1>
 
                 <p className="mt-5 max-w-[33rem] text-[15.5px] sm:text-[17px] leading-[1.68] text-white/78">
-                  The return and the tax are both due nine months after the period ends.
-                  We test every relief and election and file on EmaraTax.
+                  Simplify your UAE Corporate Tax filing with CKBS. We review your financial
+                  records, calculate taxable income, assess applicable deductions and reliefs, and
+                  submit your tax return through EmaraTax within the required deadline.
                 </p>
 
                 <div className="mt-8 flex flex-wrap items-center gap-3.5">

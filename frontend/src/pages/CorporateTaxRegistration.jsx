@@ -188,7 +188,7 @@ export default function CorporateTaxRegistration() {
         <title>Corporate Tax Registration in UAE | CKBS — Chapa Kazi Business Services</title>
         <meta
           name="description"
-          content="A tax number for every entity, on time. EmaraTax corporate tax registration, deadline checks, and 7-month penalty waiver filings in Dubai."
+          content="Simplify your UAE Corporate Tax registration with CKBS. From reviewing your registration requirements and preparing documents to submitting your application through EmaraTax, we help your business meet applicable deadlines and avoid unnecessary penalties."
         />
       </Helmet>
 
@@ -219,14 +219,15 @@ export default function CorporateTaxRegistration() {
 
                 <h1 className="text-[2.2rem] sm:text-[3rem] lg:text-[3.5rem] font-extrabold leading-[1.06] tracking-[-0.03em] text-white">
                   <TextReveal delay={0.05}>
-                    <span>A tax number for every entity, on time.</span>
+                    <span>Start your corporate tax journey with confidence.</span>
                   </TextReveal>
                 </h1>
 
                 <p className="mt-5 max-w-[33rem] text-[15.5px] sm:text-[17px] leading-[1.68] text-white/78">
-                  Every company must register, even one expecting to pay nothing: a new
-                  company has three months, and missing the date costs a flat AED 10,000.
-                  We file on EmaraTax.
+                  Simplify your UAE Corporate Tax registration with CKBS. From reviewing your
+                  registration requirements and preparing documents to submitting your application
+                  through EmaraTax, we help your business meet applicable deadlines and avoid
+                  unnecessary penalties.
                 </p>
 
                 <div className="mt-8 flex flex-wrap items-center gap-3.5">

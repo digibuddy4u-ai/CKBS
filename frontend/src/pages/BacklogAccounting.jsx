@@ -152,7 +152,7 @@ export default function BacklogAccounting() {
         <title>Reconciliation & Backlog Accounting | CKBS — Chapa Kazi Business Services</title>
         <meta
           name="description"
-          content="If your records have fallen behind, we rebuild them from bank statements and source documents, reconcile every account, then file the overdue VAT and corporate tax returns."
+          content="Behind on your bookkeeping? CKBS helps restore incomplete financial records, reconcile outstanding transactions and prepare your accounts for UAE VAT and Corporate Tax compliance."
         />
       </Helmet>
 
@@ -183,15 +183,15 @@ export default function BacklogAccounting() {
 
                 <h1 className="text-[2.2rem] sm:text-[3rem] lg:text-[3.45rem] font-extrabold leading-[1.06] tracking-[-0.03em] text-white">
                   <TextReveal delay={0.05}>
-                    <span className="block">Books brought up</span>
-                    <span className="block">to date and closed.</span>
+                    <span className="block">Clear your backlog.</span>
+                    <span className="block">Get your accounts back on track.</span>
                   </TextReveal>
                 </h1>
 
                 <p className="mt-5 max-w-[34rem] text-[15.5px] sm:text-[17px] leading-[1.68] text-white/78">
-                  If your records have fallen behind, we rebuild them from bank statements and source
-                  documents, reconcile every account, then file the overdue VAT and corporate tax
-                  returns.
+                  Behind on your bookkeeping? CKBS helps restore incomplete financial records,
+                  reconcile outstanding transactions and prepare your accounts for UAE VAT and
+                  Corporate Tax compliance.
                 </p>
 
                 <div className="mt-8 flex flex-wrap items-center gap-3.5">

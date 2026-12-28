@@ -123,7 +123,7 @@ export default function InternalAudit() {
         <title>Internal Audit Services in Dubai &amp; UAE | CKBS — Chapa Kazi Business Services</title>
         <meta
           name="description"
-          content="Controls tested, risks ranked. Independent internal audit reviews for UAE companies, listed entities, banks, and growing groups."
+          content="Protect your business with CKBS's internal audit services. We evaluate operational processes, identify potential risks and assess internal controls to improve efficiency, accountability and corporate governance."
         />
       </Helmet>
 
@@ -154,14 +154,14 @@ export default function InternalAudit() {
 
                 <h1 className="text-[2.2rem] sm:text-[3rem] lg:text-[3.5rem] font-extrabold leading-[1.06] tracking-[-0.03em] text-white">
                   <TextReveal delay={0.05}>
-                    <span>Controls tested, risks ranked.</span>
+                    <span>Reduce risks. Improve operational efficiency.</span>
                   </TextReveal>
                 </h1>
 
                 <p className="mt-5 max-w-[33rem] text-[15.5px] sm:text-[17px] leading-[1.68] text-white/78">
-                  Listed companies, banks and insurers must have internal audit; most others
-                  choose it. We give the board an independent view of whether processes
-                  work, before the external auditor does.
+                  Protect your business with CKBS&apos;s internal audit services. We evaluate
+                  operational processes, identify potential risks and assess internal controls to
+                  improve efficiency, accountability and corporate governance.
                 </p>
 
                 <div className="mt-8 flex flex-wrap items-center gap-3.5">
